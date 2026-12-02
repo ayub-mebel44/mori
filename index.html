@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORI — Zamonaviy Mebel va Interyer Do'koni</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --ink-main: #1C1917;
+      --ink-muted: #57534E;
+      --accent-oak: #8C6239;
+      --accent-walnut: #4A3525;
+      --border-soft: #E7E2D8;
+    }
+    html, body {
+      background-color: #FAF8F5 !important;
+      color: #1C1917 !important;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      scroll-behavior: smooth;
+    }
+    .font-serif-mori {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .drawer-backdrop {
+      background: rgba(28, 25, 23, 0.45);
+      backdrop-filter: blur(3px);
+    }
+    .swatch-ring {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .swatch-ring:hover {
+      transform: scale(1.12);
+    }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-[#1C1917] antialiased selection:bg-[#8C6239]/20">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E7E2D8]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-baseline gap-2">
+        <span class="font-serif-mori text-3xl font-bold tracking-wider text-[#1C1917]">MORI</span>
+        <span class="text-[11px] uppercase tracking-[0.2em] text-[#8C6239] font-medium">Mebel &amp; Interyer</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#57534E]">
+        <a href="#kolleksiya" class="hover:text-[#1C1917] transition">Kolleksiya</a>
+        <a href="#maxsus-buyurtma" class="hover:text-[#1C1917] transition">Maxsus buyurtma</a>
+        <a href="#aloqa" class="hover:text-[#1C1917] transition">Aloqa</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          id="open-custom-btn"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#D6CFC2] text-xs font-medium text-[#1C1917] hover:bg-[#EFECE6] transition cursor-pointer"
+        >
+          Maxsus buyurtma
+        </button>
+
+        <button
+          id="open-cart-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C1917] text-[#FAF8F5] text-xs sm:text-sm font-medium hover:bg-[#332E2B] transition cursor-pointer"
+        >
+          <span>Savat</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#8C6239] text-white text-xs font-semibold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 md:pt-14 md:pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <p class="text-xs uppercase tracking-[0.22em] text-[#8C6239] font-semibold">
+          Tabiiy yog'och • 6 xil rang • To'lov faqat naqd pul
+        </p>
+        <h1 class="font-serif-mori text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] text-[#1C1917]">
+          Uyingiz uchun sokin va puxta ishlangan mebellar
+        </h1>
+        <p class="text-base text-[#57534E] max-w-xl leading-relaxed">
+          MORI kolleksiyasidagi har bir model <strong>6 xil rangda</strong> tayyorlanadi. Buyurtma berganingizda ma'lumotlar to'g'ridan-to'g'ri Telegram botingizga yuboriladi, to'lov esa faqat <strong>naqd pul</strong> orqali amalga oshiriladi.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#kolleksiya" class="px-6 py-3 rounded-full bg-[#1C1917] text-[#FAF8F5] text-sm font-medium hover:bg-[#332E2B] transition">
+            Mebellarni ko'rish
+          </a>
+          <button id="hero-custom-btn" type="button" class="px-6 py-3 rounded-full border border-[#1C1917]/25 text-[#1C1917] text-sm font-medium hover:bg-[#EFECE6] transition cursor-pointer">
+            O'lcham bo'yicha buyurtma
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl bg-[#F2EDE4] border border-[#E5DFD3] p-6 sm:p-8 shadow-sm">
+          <div class="aspect-[4/3] rounded-2xl bg-[#FAF8F5] border border-[#E7E2D8] flex items-center justify-center p-4">
+            <svg viewBox="0 0 320 220" class="w-full h-full" aria-label="MORI Tumba namuna rasmi">
+              <rect x="65" y="185" width="190" height="8" rx="4" fill="#D8D0C3" />
+              <rect x="82" y="152" width="12" height="33" rx="3" fill="#8C6239" />
+              <rect x="226" y="152" width="12" height="33" rx="3" fill="#8C6239" />
+              <rect x="74" y="54" width="172" height="100" rx="10" fill="#B88B58" stroke="#6E4B27" stroke-width="2" />
+              <rect x="84" y="64" width="152" height="38" rx="6" fill="#C79B68" stroke="#8C6239" stroke-width="1.5" />
+              <rect x="84" y="108" width="152" height="38" rx="6" fill="#C79B68" stroke="#8C6239" stroke-width="1.5" />
+              <circle cx="160" cy="83" r="4" fill="#3B2818" />
+              <circle cx="160" cy="127" r="4" fill="#3B2818" />
+              <rect x="118" y="34" width="44" height="20" rx="4" fill="#E6DFD3" stroke="#9C8F7E" stroke-width="1.5" />
+              <path d="M196 54 L204 28 L216 28 L224 54 Z" fill="#D4CFC5" stroke="#8C8478" stroke-width="1.5" />
+              <circle cx="210" cy="22" r="7" fill="#9EB09A" />
+            </svg>
+          </div>
+          <div class="mt-4 flex items-center justify-between text-xs text-[#57534E]">
+            <span>MORI • Asosiy kolleksiya</span>
+            <span class="font-medium text-[#1C1917]">4 xil model • 6 rang</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <main id="kolleksiya" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-[#8C6239] font-semibold">Katalog</p>
+        <h2 class="font-serif-mori text-3xl sm:text-4xl font-semibold text-[#1C1917] mt-1">
+          Tanlangan mebellar
+        </h2>
+      </div>
+      <p class="text-sm text-[#57534E]">
+        Har bir mebel uchun 6 ta rangdan birini tanlab, savatga qo'shing.
+      </p>
+    </div>
+
+    <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+      <!-- Products rendered by JavaScript -->
+    </div>
+  </main>
+
+  <!-- Custom Order Banner -->
+  <section id="maxsus-buyurtma" class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="rounded-3xl bg-[#231F1D] text-[#FAF8F5] p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-xl">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#D8B48A] font-semibold">Individual o'lcham</p>
+        <h3 class="font-serif-mori text-3xl sm:text-4xl font-semibold">
+          Xonangiz o'lchamiga mos maxsus buyurtma
+        </h3>
+        <p class="text-sm text-[#D6CFC7] leading-relaxed">
+          Kerakli bo'yi, eni, balandligi va rangini yozib qoldiring — buyurtma darhol Telegram botingizga yuboriladi. To'lov faqat naqd pul.
+        </p>
+      </div>
+      <button
+        id="banner-custom-btn"
+        type="button"
+        class="shrink-0 px-6 py-3.5 rounded-full bg-[#FAF8F5] text-[#1C1917] text-sm font-semibold hover:bg-[#EAE4D9] transition cursor-pointer"
+      >
+        Maxsus buyurtma berish
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="aloqa" class="border-t border-[#E7E2D8] bg-[#F5F2EC] mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#57534E]">
+      <div class="flex items-center gap-2">
+        <span class="font-serif-mori text-xl font-bold text-[#1C1917]">MORI</span>
+        <span>• To'lov faqat naqd pul • Telegram zakaz qabul qilish faol</span>
+      </div>
+      <button
+        id="test-telegram-btn"
+        type="button"
+        class="px-4 py-2 rounded-full border border-[#D4CEC2] bg-white text-[#1C1917] font-medium hover:bg-[#EFECE6] transition cursor-pointer"
+      >
+        Test xabar yuborish
+      </button>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer Backdrop -->
+  <div id="cart-backdrop" class="fixed inset-0 z-40 drawer-backdrop hidden"></div>
+
+  <!-- Cart Slide-Over Drawer -->
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#FAF8F5] border-l border-[#E7E2D8] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+    aria-label="Savat"
+  >
+    <div class="px-5 py-4 border-b border-[#E7E2D8] flex items-center justify-between bg-white">
+      <div>
+        <h2 class="font-serif-mori text-2xl font-semibold text-[#1C1917]">Sizning savatingiz</h2>
+        <p class="text-xs text-[#57534E]">To'lov turi: Faqat naqd pul</p>
+      </div>
+      <button id="close-cart-btn" type="button" class="w-9 h-9 rounded-full border border-[#E7E2D8] flex items-center justify-center text-[#1C1917] hover:bg-[#F5F2EC] cursor-pointer" aria-label="Yopish">
+        ✕
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+      <!-- Cart items injected here -->
+    </div>
+
+    <div class="p-5 border-t border-[#E7E2D8] bg-white space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-[#57534E]">To'lov usuli:</span>
+        <span class="font-semibold text-[#1C1917]">Naqd pul</span>
+      </div>
+      <div class="flex items-center justify-between text-base border-t border-[#F0ECE3] pt-3">
+        <span class="font-medium text-[#1C1917]">Jami summa:</span>
+        <span id="cart-total" class="text-lg font-bold text-[#1C1917]">0 so'm</span>
+      </div>
+
+      <form id="checkout-form" class="space-y-3 pt-1">
+        <input
+          id="customer-name"
+          type="text"
+          required
+          placeholder="Ismingiz (masalan: Azizbek)"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD6C9] bg-[#FAF8F5] text-sm text-[#1C1917] focus:outline-none focus:border-[#8C6239]"
+        />
+        <input
+          id="customer-phone"
+          type="tel"
+          required
+          placeholder="Telefon raqamingiz (+998 90 123 45 67)"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD6C9] bg-[#FAF8F5] text-sm text-[#1C1917] focus:outline-none focus:border-[#8C6239]"
+        />
+        <input
+          id="customer-address"
+          type="text"
+          required
+          placeholder="Yetkazib berish manzili (tuman, ko'cha, uy)"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD6C9] bg-[#FAF8F5] text-sm text-[#1C1917] focus:outline-none focus:border-[#8C6239]"
+        />
+        <button
+          id="submit-order-btn"
+          type="submit"
+          class="w-full py-3 rounded-xl bg-[#1C1917] text-[#FAF8F5] text-sm font-semibold hover:bg-[#332E2B] transition cursor-pointer"
+        >
+          Buyurtmani tasdiqlash (Naqd pul)
+        </button>
+      </form>
+      <p id="checkout-status" class="text-xs text-center text-[#57534E] min-h-[18px]"></p>
+    </div>
+  </aside>
+
+  <!-- Custom Order Modal -->
+  <div id="custom-modal" class="fixed inset-0 z-50 drawer-backdrop hidden items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-[#FAF8F5] border border-[#E7E2D8] p-6 sm:p-7 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-serif-mori text-2xl sm:text-3xl font-semibold text-[#1C1917]">Maxsus buyurtma</h3>
+          <p class="text-xs text-[#57534E]">To'lov turi: Faqat naqd pul</p>
+        </div>
+        <button id="close-custom-btn" type="button" class="w-9 h-9 rounded-full border border-[#E7E2D8] bg-white flex items-center justify-center text-[#1C1917] cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form id="custom-order-form" class="space-y-3">
+        <input
+          id="custom-name"
+          type="text"
+          required
+          placeholder="Ismingiz"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD6C9] bg-white text-sm text-[#1C1917] focus:outline-none focus:border-[#8C6239]"
+        />
+        <input
+          id="custom-phone"
+          type="tel"
+          required
+          placeholder="Telefon raqamingiz"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD6C9] bg-white text-sm text-[#1C1917] focus:outline-none focus:border-[#8C6239]"
+        />
+        <select
+          id="custom-type"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD6C9] bg-white text-sm text-[#1C1917] focus:outline-none focus:border-[#8C6239]"
+        >
+          <option value="Tumba (maxsus o'lcham)">Tumba (maxsus o'lcham)</option>
+          <option value="Oyoq kiyim taxlagich (eshiksiz, maxsus o'lcham)">Oyoq kiyim taxlagich (eshiksiz, maxsus o'lcham)</option>
+          <option value="Kichkina shkaf (maxsus o'lcham)">Kichkina shkaf (maxsus o'lcham)</option>
+          <option value="Kolleksiya yig'adigan javon (maxsus o'lcham)">Kolleksiya yig'adigan javon (maxsus o'lcham)</option>
+        </select>
+        <input
+          id="custom-color"
+          type="text"
+          required
+          placeholder="Rang (masalan: Tabiiy eman, Yong'oq, Krem, Kulrang, Qora, Zaytun)"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD6C9] bg-white text-sm text-[#1C1917] focus:outline-none focus:border-[#8C6239]"
+        />
+        <textarea
+          id="custom-notes"
+          rows="3"
+          required
+          placeholder="O'lchamlar (bo'yi, eni, chuqurligi) va qo'shimcha izohlar..."
+          class="w-full px-3.5 py-2.5 rounded-xl border border-[#DDD6C9] bg-white text-sm text-[#1C1917] focus:outline-none focus:border-[#8C6239]"
+        ></textarea>
+        <button
+          type="submit"
+          class="w-full py-3 rounded-xl bg-[#1C1917] text-[#FAF8F5] text-sm font-semibold hover:bg-[#332E2B] transition cursor-pointer"
+        >
+          Maxsus buyurtmani yuborish (Naqd pul)
+        </button>
+      </form>
+      <p id="custom-status" class="text-xs text-center text-[#57534E] min-h-[18px]"></p>
+    </div>
+  </div>
+
+  <script>
+    const TELEGRAM_BOT_TOKEN = "9028936823:AAHn9J3hX1on7aIKN-Ox3zyrzM-ogpTRW4w";
+    const TELEGRAM_CHAT_ID = "8054770602";
+
+    const COLORS_6 = [
+      { name: "Tabiiy Eman", hex: "#C89D6C" },
+      { name: "To'q Yong'oq", hex: "#5A3A22" },
+      { name: "Sutin Krem", hex: "#EFE8DC" },
+      { name: "Tosh Kulrang", hex: "#7A7672" },
+      { name: "Mat Qora", hex: "#23201E" },
+      { name: "Zaytun Yashil", hex: "#5D6B52" }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: "tumba",
+        name: "MORI Tumba",
+        subtitle: "2 tortmali minimalist yotoqxona va mehmonxona tumbasi",
+        price: 799000,
+        badge: "799 000 so'm",
+        illustration: `
+          <svg viewBox="0 0 280 180" class="w-full h-40">
+            <ellipse cx="140" cy="162" rx="76" ry="7" fill="#E3DDD2" />
+            <rect x="86" y="132" width="10" height="28" rx="3" fill="#8C6239" />
+            <rect x="184" y="132" width="10" height="28" rx="3" fill="#8C6239" />
+            <rect x="78" y="48" width="124" height="86" rx="9" fill="#C89D6C" stroke="#6E4B27" stroke-width="2" />
+            <rect x="87" y="57" width="106" height="31" rx="5" fill="#D5AE82" stroke="#8C6239" stroke-width="1.4" />
+            <rect x="87" y="94" width="106" height="31" rx="5" fill="#D5AE82" stroke="#8C6239" stroke-width="1.4" />
+            <circle cx="140" cy="72.5" r="3.5" fill="#3B2818" />
+            <circle cx="140" cy="109.5" r="3.5" fill="#3B2818" />
+          </svg>
+        `
+      },
+      {
+        id: "shoe-rack",
+        name: "MORI Ochiq Oyoq Kiyim Taxlagich",
+        subtitle: "Eshiksiz, havo aylanadigan 3 qavatli ochiq taxlagich",
+        price: 699000,
+        badge: "Eshiksiz • 699 000 so'm",
+        illustration: `
+          <svg viewBox="0 0 280 180" class="w-full h-40">
+            <ellipse cx="140" cy="162" rx="84" ry="7" fill="#E3DDD2" />
+            <rect x="72" y="42" width="9" height="118" rx="3" fill="#7A5230" />
+            <rect x="199" y="42" width="9" height="118" rx="3" fill="#7A5230" />
+            <rect x="68" y="42" width="144" height="9" rx="4" fill="#C89D6C" stroke="#6E4B27" stroke-width="1.6" />
+            <rect x="81" y="84" width="118" height="7" rx="3" fill="#B88B58" />
+            <rect x="81" y="122" width="118" height="7" rx="3" fill="#B88B58" />
+            <rect x="81" y="150" width="118" height="7" rx="3" fill="#B88B58" />
+            <path d="M94 84 L124 84 L121 74 L102 74 Z" fill="#EFE8DC" stroke="#8C8478" stroke-width="1.2" />
+            <path d="M134 84 L164 84 L161 74 L142 74 Z" fill="#EFE8DC" stroke="#8C8478" stroke-width="1.2" />
+            <path d="M98 122 L132 122 L129 111 L106 111 Z" fill="#5D6B52" stroke="#3E4936" stroke-width="1.2" />
+            <path d="M142 122 L176 122 L173 111 L150 111 Z" fill="#5D6B52" stroke="#3E4936" stroke-width="1.2" />
+          </svg>
+        `
+      },
+      {
+        id: "small-cabinet",
+        name: "MORI Kichkina Shkaf",
+        subtitle: "Ixcham va sig'imli uy-ro'zg'or hamda kiyim-kechak shkafi",
+        price: 1470000,
+        badge: "1 470 000 so'm",
+        illustration: `
+          <svg viewBox="0 0 280 180" class="w-full h-40">
+            <ellipse cx="140" cy="164" rx="70" ry="7" fill="#E3DDD2" />
+            <rect x="88" y="144" width="9" height="18" rx="2.5" fill="#6E4B27" />
+            <rect x="183" y="144" width="9" height="18" rx="2.5" fill="#6E4B27" />
+            <rect x="82" y="24" width="116" height="121" rx="8" fill="#C89D6C" stroke="#6E4B27" stroke-width="2" />
+            <line x1="140" y1="26" x2="140" y2="112" stroke="#7A5230" stroke-width="2" />
+            <rect x="89" y="115" width="102" height="23" rx="4" fill="#D5AE82" stroke="#8C6239" stroke-width="1.3" />
+            <rect x="131" y="64" width="4" height="16" rx="2" fill="#3B2818" />
+            <rect x="145" y="64" width="4" height="16" rx="2" fill="#3B2818" />
+            <circle cx="140" cy="126.5" r="3" fill="#3B2818" />
+          </svg>
+        `
+      },
+      {
+        id: "collection-rack",
+        name: "MORI Kolleksiya Yig'adigan Javon",
+        subtitle: "Kitob, haykalcha, vinil va sevimli kolleksiyalar uchun vitrina-javon",
+        price: 2500000,
+        badge: "2 500 000 so'm",
+        illustration: `
+          <svg viewBox="0 0 280 180" class="w-full h-40">
+            <ellipse cx="140" cy="164" rx="88" ry="7" fill="#E3DDD2" />
+            <rect x="64" y="22" width="152" height="140" rx="8" fill="#B88B58" stroke="#6E4B27" stroke-width="2" />
+            <rect x="74" y="32" width="60" height="36" rx="3" fill="#FAF8F5" stroke="#8C6239" stroke-width="1.2" />
+            <rect x="146" y="32" width="60" height="36" rx="3" fill="#FAF8F5" stroke="#8C6239" stroke-width="1.2" />
+            <rect x="74" y="76" width="60" height="36" rx="3" fill="#FAF8F5" stroke="#8C6239" stroke-width="1.2" />
+            <rect x="146" y="76" width="60" height="36" rx="3" fill="#FAF8F5" stroke="#8C6239" stroke-width="1.2" />
+            <rect x="74" y="120" width="132" height="32" rx="3" fill="#D5AE82" stroke="#8C6239" stroke-width="1.2" />
+            <rect x="86" y="42" width="10" height="24" rx="2" fill="#5D6B52" />
+            <rect x="100" y="46" width="10" height="20" rx="2" fill="#8C6239" />
+            <circle cx="176" cy="52" r="9" fill="#C89D6C" stroke="#5A3A22" stroke-width="1.5" />
+            <rect x="92" y="88" width="24" height="22" rx="3" fill="#7A7672" />
+            <polygon points="176,84 188,110 164,110" fill="#8C6239" />
+          </svg>
+        `
+      }
+    ];
+
+    const selectedColors = {};
+    PRODUCTS.forEach((p) => {
+      selectedColors[p.id] = COLORS_6[0].name;
+    });
+
+    let cart = [];
+
+    function formatSum(amount) {
+      return Number(amount || 0).toLocaleString("uz-UZ").replace(/,/g, " ") + " so'm";
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      grid.innerHTML = PRODUCTS.map((product) => {
+        const currentColor = selectedColors[product.id];
+        const swatchesHtml = COLORS_6.map((c) => {
+          const isSelected = c.name === currentColor;
+          return `
+            <button
+              type="button"
+              title="${c.name}"
+              aria-label="${product.name} — ${c.name}"
+              onclick="selectColor('${product.id}', '${c.name}')"
+              style="background-color: ${c.hex};"
+              class="swatch-ring w-7 h-7 rounded-full border cursor-pointer ${
+                isSelected ? "ring-2 ring-offset-2 ring-[#1C1917] border-[#1C1917]" : "border-black/20"
+              }"
+            ></button>
+          `;
+        }).join("");
+
+        return `
+          <article class="rounded-3xl bg-white border border-[#E7E2D8] p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+              <div class="rounded-2xl bg-[#FAF8F5] border border-[#EFECE6] p-4 flex items-center justify-center mb-5">
+                ${product.illustration}
+              </div>
+
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-serif-mori text-2xl sm:text-3xl font-semibold text-[#1C1917]">${product.name}</h3>
+                  <p class="text-sm text-[#57534E] mt-1">${product.subtitle}</p>
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <div class="flex items-center justify-between text-xs mb-2.5">
+                  <span class="text-[#57534E] font-medium">Rang (6 xil):</span>
+                  <span id="color-label-${product.id}" class="font-semibold text-[#1C1917]">${currentColor}</span>
+                </div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  ${swatchesHtml}
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-[#F1EDE4] flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-[#78716C]">Narxi</p>
+                <p class="text-lg sm:text-xl font-bold text-[#1C1917]">${formatSum(product.price)}</p>
+              </div>
+              <button
+                type="button"
+                onclick="addToCart('${product.id}')"
+                class="px-5 py-2.5 rounded-full bg-[#1C1917] text-[#FAF8F5] text-xs sm:text-sm font-medium hover:bg-[#332E2B] transition cursor-pointer"
+              >
+                Savatga qo'shish
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.selectColor = function(productId, colorName) {
+      selectedColors[productId] = colorName;
+      renderProducts();
+    };
+
+    window.addToCart = function(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      const color = selectedColors[productId] || COLORS_6[0].name;
+      const existing = cart.find((item) => item.id === product.id && item.color === color);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          color,
+          price: product.price,
+          qty: 1
+        });
+      }
+      updateCartUI();
+      openCart();
+    };
+
+    window.changeQty = function(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById("cart-badge").textContent = totalCount;
+      document.getElementById("cart-total").textContent = formatSum(totalAmount);
+
+      const container = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 text-sm text-[#78716C]">
+            Savat hozircha bo'sh. Mebellardan birini tanlab qo'shing.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="rounded-2xl bg-white border border-[#E7E2D8] p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-[#1C1917]">${item.name}</p>
+            <p class="text-xs text-[#57534E]">Rang: ${item.color}</p>
+            <p class="text-xs font-semibold text-[#8C6239] mt-1">${formatSum(item.price * item.qty)}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-full border border-[#DDD6C9] text-sm font-semibold hover:bg-[#F5F2EC] cursor-pointer">−</button>
+            <span class="text-sm font-semibold w-5 text-center">${item.qty}</span>
+            <button type="button" onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-full border border-[#DDD6C9] text-sm font-semibold hover:bg-[#F5F2EC] cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    const cartDrawer = document.getElementById("cart-drawer");
+    const cartBackdrop = document.getElementById("cart-backdrop");
+
+    function openCart() {
+      cartBackdrop.classList.remove("hidden");
+      cartDrawer.classList.remove("translate-x-full");
+    }
+
+    function closeCart() {
+      cartDrawer.classList.add("translate-x-full");
+      cartBackdrop.classList.add("hidden");
+    }
+
+    document.getElementById("open-cart-btn").addEventListener("click", openCart);
+    document.getElementById("close-cart-btn").addEventListener("click", closeCart);
+    cartBackdrop.addEventListener("click", closeCart);
+
+    const customModal = document.getElementById("custom-modal");
+    function openCustomModal() {
+      customModal.classList.remove("hidden");
+      customModal.classList.add("flex");
+    }
+    function closeCustomModal() {
+      customModal.classList.add("hidden");
+      customModal.classList.remove("flex");
+    }
+
+    document.getElementById("open-custom-btn").addEventListener("click", openCustomModal);
+    document.getElementById("hero-custom-btn").addEventListener("click", openCustomModal);
+    document.getElementById("banner-custom-btn").addEventListener("click", openCustomModal);
+    document.getElementById("close-custom-btn").addEventListener("click", closeCustomModal);
+
+    async function sendTelegramMessage(text) {
+      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text
+        })
+      });
+      if (!response.ok) {
+        throw new Error("Telegram API javob bermadi");
+      }
+      return response.json();
+    }
+
+    document.getElementById("checkout-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("checkout-status");
+      if (cart.length === 0) {
+        statusEl.textContent = "Avval savatga kamida bitta mebel qo'shing.";
+        return;
+      }
+
+      const name = document.getElementById("customer-name").value.trim();
+      const phone = document.getElementById("customer-phone").value.trim();
+      const address = document.getElementById("customer-address").value.trim();
+      const orderCode = "#MORI-" + Math.floor(1000 + Math.random() * 9000);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const itemsLines = cart
+        .map((item, i) => `${i + 1}. ${item.name} (${item.color}) — ${item.qty} dona — ${formatSum(item.price * item.qty)}`)
+        .join("
+");
+
+      const message = [
+        `🪑 YANGI BUYURTMA (${orderCode})`,
+        `👤 Mijoz: ${name}`,
+        `📞 Telefon: ${phone}`,
+        `📍 Manzil: ${address}`,
+        `💵 To'lov turi: Naqd pul`,
+        ``,
+        `📦 Mahsulotlar:`,
+        itemsLines,
+        ``,
+        `💰 Jami summa: ${formatSum(totalAmount)}`
+      ].join("
+");
+
+      statusEl.textContent = "Buyurtma Telegramga yuborilmoqda...";
+      try {
+        await sendTelegramMessage(message);
+        statusEl.textContent = `Buyurtma (${orderCode}) qabul qilindi va Telegramga yuborildi!`;
+        cart = [];
+        updateCartUI();
+        e.target.reset();
+      } catch (err) {
+        statusEl.textContent = "Xatolik yuz berdi. Botda Start bosilganini tekshiring.";
+      }
+    });
+
+    document.getElementById("custom-order-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("custom-status");
+      const name = document.getElementById("custom-name").value.trim();
+      const phone = document.getElementById("custom-phone").value.trim();
+      const type = document.getElementById("custom-type").value;
+      const color = document.getElementById("custom-color").value.trim();
+      const notes = document.getElementById("custom-notes").value.trim();
+
+      const message = [
+        `🛠 YANGI MAXSUS BUYURTMA`,
+        `👤 Mijoz: ${name}`,
+        `📞 Telefon: ${phone}`,
+        `🪑 Turi: ${type}`,
+        `🎨 Rang: ${color}`,
+        `💵 To'lov turi: Naqd pul`,
+        `📐 O'lcham va izoh: ${notes}`
+      ].join("
+");
+
+      statusEl.textContent = "Yuborilmoqda...";
+      try {
+        await sendTelegramMessage(message);
+        statusEl.textContent = "Maxsus buyurtma Telegramga muvaffaqiyatli yuborildi!";
+        e.target.reset();
+      } catch (err) {
+        statusEl.textContent = "Xatolik yuz berdi. Qayta urinib ko'ring.";
+      }
+    });
+
+    document.getElementById("test-telegram-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("test-telegram-btn");
+      const original = btn.textContent;
+      btn.textContent = "Yuborilmoqda...";
+      try {
+        await sendTelegramMessage("✅ MORI mebel do'koni test xabari. To'lov turi: Naqd pul.");
+        btn.textContent = "Yuborildi ✓";
+      } catch (err) {
+        btn.textContent = "Xato (Start bosing)";
+      }
+      setTimeout(() => {
+        btn.textContent = original;
+      }, 2500);
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
